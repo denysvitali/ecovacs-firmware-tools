@@ -87,7 +87,7 @@ ecovacs-firmware-tools download --models 659yh8 --download -o firmware_dir
 #### Supported Models
 
 - `659yh8` - DEEBOT T9 AIVI
-- `snxbvc` - DEEBOT N8 PRO
+- `36xnxf` - DEEBOT N8 PRO
 - Add more models by using their model ID
 
 ## Firmware Structure
