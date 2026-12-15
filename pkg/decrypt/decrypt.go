@@ -174,7 +174,11 @@ func (d *Decryptor) FindSections() ([]*Section, error) {
 			continue
 		}
 
-		if section.Unkn1 != 1 || section.Type != 1 {
+		// The first header byte (unkn1) marks a section. Older images
+		// (e.g. T9 AIVI, px30) use 1; newer NGIOT images such as the
+		// zj2425/rk3562 platform (T50 PRO OMNI Gen2, class xztz07) use 2.
+		// Both carry the same AES-128-CBC section layout, so accept either.
+		if (section.Unkn1 != 1 && section.Unkn1 != 2) || section.Type != 1 {
 			offset++
 			continue
 		}
